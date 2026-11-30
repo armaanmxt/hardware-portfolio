@@ -72,6 +72,18 @@ export const projects = [
     ],
   },
   {
+    category: 'Software', title: 'Chrome extensions', status: '',
+    group: 'Software',
+    summary: 'Five published browser tools built around small, everyday problems: organising files, finding information, and reducing repetitive work.',
+    meta: 'JavaScript · Chrome APIs · Product development', visual: 'extensions',
+    href: '',
+    details: [
+      'Built and published five extensions, taking them from an initial idea through interface design, implementation, store submission, and updates.',
+      'Worked with browser APIs, local storage, and external services, balancing useful features with simple interfaces.',
+      'The suite includes an extension awarded Chrome Web Store Featured placement.',
+    ],
+  },
+  {
     category: 'AI hardware', title: 'INT8 systolic array', status: '',
     summary: 'An 8 × 8 array of processing elements for the matrix multiplication at the heart of inference.',
     meta: 'SystemVerilog · Python · cocotb', group: 'Hardware', visual: 'systolic', href: '',
@@ -102,18 +114,6 @@ export const projects = [
     group: 'Software',
     visual: 'regression',
     href: 'https://github.com/armaanmxt/python-rtl-regression-tool',
-  },
-  {
-    category: 'Software', title: 'Chrome extensions', status: '',
-    group: 'Software',
-    summary: 'Five published browser tools built around small, everyday problems: organising files, finding information, and reducing repetitive work.',
-    meta: 'JavaScript · Chrome APIs · Product development', visual: 'extensions',
-    href: '',
-    details: [
-      'Built and published five extensions, taking them from an initial idea through interface design, implementation, store submission, and updates.',
-      'Worked with browser APIs, local storage, and external services, balancing useful features with simple interfaces.',
-      'The suite includes an extension awarded Chrome Web Store Featured placement.',
-    ],
   },
   {
     category: 'Modeling', title: 'MEMS actuator modeling', status: '',
