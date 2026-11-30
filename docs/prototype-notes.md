@@ -1,6 +1,6 @@
 # Signal study
 
-A quieter engineering portfolio: a text-only project index, copper on deep green, an isometric chip you can step through, and short expandable project notes. Experience comes before projects. Dark mode is the default.
+A quieter engineering portfolio: a text-only project index, copper on deep green, an etched chip illustration with gentle pointer tilt, and short expandable project notes. Experience comes before projects. Dark mode only.
 
 ## Project shortlist
 
@@ -12,7 +12,6 @@ A quieter engineering portfolio: a text-only project index, copper on deep green
 | SPI-controlled PWM peripheral | A focused hardware-interface design with register logic, multiple outputs, and boundary tests. |
 | Python RTL regression tool | Shows verification tooling and recorded results alongside the hardware. |
 | MEMS actuator modeling | Adds physical-system modeling and numerical methods through completed MATLAB coursework. |
-| Statistical distribution fitting | Shows data analysis and an interactive, linked application beyond RTL. |
 | Published Chrome extensions | Shows product delivery and adoption, grouped anonymously so it supports the engineering focus. |
 
 The synchronous FIFO is a useful alternate, but overlaps the RTL work above. The fault-tolerant controller could be another strong alternate once its source and test artifacts are reviewed. Leave the nanoparticle analyzer, early concepts, and empty repository leads out for now. No separate entries for parts of the same arm.
@@ -25,4 +24,6 @@ Extension figures use the dashboard totals already reviewed: approximately 6.9K 
 
 The typography and negative space draw on [Build AI](https://www.build.ai/), [Najib Mikati](https://najibmikati.info/), and [Zain Khan](https://zainkhan.dev/). The idea of a personal interactive detail draws on [Rohanth Marem](https://rohanth.com/) and [Victor Huang](https://www.victor-huang.ca/). The chip drawing and layout are original to this prototype.
 
-The stealth role is listed only as Engineer, November 2026–Present, as supplied by Armaan. Its icon is a neutral incognito symbol, not a disclosed company brand.
+The stealth role is listed only as Engineer, November 2026–Present, as supplied by Armaan. The description is “Inference hardware.” The logo asset comes from the [Stealth Startup LinkedIn page](https://www.linkedin.com/company/stealth-startup-community/). No underlying company identity is disclosed.
+
+Motion uses a subtle pointer-following light, restrained chip tilt, scroll reveals, and a thin reading-progress line. Reduced-motion preferences disable these effects.

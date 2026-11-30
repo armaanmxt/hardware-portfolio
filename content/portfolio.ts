@@ -15,9 +15,9 @@ export const extensionStats = [
 ] as const;
 export const experience = [
   {
-    id: 'stealth', logo: '/logos/stealth.svg', company: 'Stealth Startup',
+    id: 'stealth', logo: '/logos/stealth-linkedin.png', company: 'Stealth Startup',
     href: '', period: 'Nov 2026 – Present', role: 'Engineer',
-    summary: '', details: [],
+    summary: 'Inference hardware', details: [],
   },
   {
     id: 'uwasic', logo: '/logos/uwasic.png', company: 'UWASIC',
@@ -124,18 +124,6 @@ export const projects = [
       'Modeled actuator motion through mass, damping, stiffness, and an oscillating force, expressing displacement and velocity as a first-order system.',
       'Applied adaptive Dormand–Prince integration with error estimation, rejected steps, and variable step sizes; plotted the displacement response over time.',
       'Used the same framework for RLC circuits, coupled differential equations, predator–prey dynamics, and the Lorenz system.',
-    ],
-  },
-  {
-    category: 'Software', title: 'Statistical distribution fitting', status: '',
-    group: 'Software', visual: 'distribution',
-    href: 'https://github.com/armaanmxt/Distribution-Fitting-Project---Armaan-Mathur',
-    summary: 'An interactive app for exploring how well probability distributions fit a dataset.',
-    meta: 'Python · Streamlit · SciPy · Data analysis',
-    details: [
-      'Fit 12 probability distributions to uploaded CSV data or manually entered values, with input cleaning and validation.',
-      'Added manual parameter controls, normalized histograms, and fitted density curves for comparing candidate models.',
-      'Displayed goodness-of-fit summaries, including Kolmogorov–Smirnov statistics and error metrics.',
     ],
   },
 ] as const;

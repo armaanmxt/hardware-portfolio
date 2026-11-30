@@ -1,16 +1,17 @@
 import { profile, experience } from '../content/portfolio';
 import { Projects } from './projects';
-import { ThemeToggle } from './theme-toggle';
+import { PageMotion } from './page-motion';
 import { SignalStudy } from './signal-study';
 
 export default function Home() {
   return <>
+    <PageMotion/>
     <a className="skip" href="#about">Skip to content</a>
     <div className="site-wrap">
       <header className="site-header">
 
         <nav aria-label="Sections"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
-        <ThemeToggle/>
+
       </header>
       <main>
         <section id="about" className="hero">
@@ -27,14 +28,14 @@ export default function Home() {
           <div className="section-top"><h2>Experience<span>.</span></h2></div>
           <div className="experience-list">{experience.map(job=><article className="experience-row" key={job.id}>
             {job.href ? <a className={`org-logo ${job.id}`} href={job.href} target="_blank" rel="noopener noreferrer" aria-label={job.company}><img src={job.logo} alt={job.company}/></a> : <span className={`org-logo ${job.id}`}><img src={job.logo} alt="Stealth Startup"/></span>}
-            <div className="experience-copy"><div className="job-heading"><h3>{job.role}</h3><span className="date">{job.period}</span></div>{job.href ? <a className="company" href={job.href} target="_blank" rel="noopener noreferrer">{job.company}</a> : <span className="company">{job.company}</span>}{job.details.length > 0 && <details className="experience-details"><summary>More about the work <span aria-hidden="true">+</span></summary><ul>{job.details.map(detail=><li key={detail}>{detail}</li>)}</ul></details>}</div>
+            <div className="experience-copy"><div className="job-heading"><h3>{job.role}</h3><span className="date">{job.period}</span></div>{job.href ? <a className="company" href={job.href} target="_blank" rel="noopener noreferrer">{job.company}</a> : <span className="company">{job.company}</span>}{job.id === 'stealth' && <p className="job-description">{job.summary}</p>}{job.details.length > 0 && <details className="experience-details"><summary>More about the work <span aria-hidden="true">+</span></summary><ul>{job.details.map(detail=><li key={detail}>{detail}</li>)}</ul></details>}</div>
           </article>)}</div>
         </section>
         <section id="projects" className="section work-section">
           <div className="section-top"><h2>Projects<span>.</span></h2></div>
           <Projects/>
         </section>
-        <footer id="contact"><div><p className="eyebrow">Get in touch</p><a className="contact-email" href={`mailto:${profile.email}`} target="_blank" rel="noopener noreferrer">{profile.email}</a></div><div className="footer-links"><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a><a href={profile.resume} target="_blank" rel="noopener noreferrer">Resume</a></div><span className="footer-signature">Armaan Mathur</span></footer>
+        <footer id="contact"><div><p className="eyebrow">Get in touch</p><a className="contact-email" href={`mailto:${profile.email}`} target="_blank" rel="noopener noreferrer">{profile.email}</a></div><div className="footer-links"><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a><a href={profile.resume} target="_blank" rel="noopener noreferrer">Resume</a></div></footer>
       </main>
     </div>
   </>;
