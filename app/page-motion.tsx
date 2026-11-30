@@ -5,6 +5,10 @@ import { useEffect } from 'react';
 export function PageMotion() {
   useEffect(() => {
     const root = document.documentElement;
+    const oldRestoration = history.scrollRestoration;
+    history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo({top: 0, behavior: 'instant'});
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
     let cleanup = () => {};
     function setup() {
@@ -24,15 +28,15 @@ export function PageMotion() {
       const onScroll = () => {
         cancelAnimationFrame(scrollFrame);
         scrollFrame = requestAnimationFrame(() => {
-          const hero = document.querySelector('.hero');
-          const travel = hero ? Math.max(hero.getBoundingClientRect().height, 1) : innerHeight;
-          const progress = Math.min(1, Math.max(0, scrollY / travel));
-          root.style.setProperty('--chip-scroll-y', `${progress * 95}px`);
-          root.style.setProperty('--chip-scroll-rz', `${-16 + progress * 54}deg`);
-          root.style.setProperty('--chip-scroll-rx', `${progress * 38}deg`);
-          root.style.setProperty('--chip-scroll-scale', String(1 - progress * .14));
           const distance = root.scrollHeight - innerHeight;
-          root.style.setProperty('--reading-progress', String(distance > 0 ? scrollY / distance : 0));
+          const progress = distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0;
+          const spread = Math.sin(progress * Math.PI);
+          root.style.setProperty('--reading-progress', String(progress));
+          root.style.setProperty('--assembly-spread', `${spread * 100}px`);
+          root.style.setProperty('--assembly-rz', `${-28 + progress * 170}deg`);
+          root.style.setProperty('--assembly-rx', `${58 - Math.sin(progress * Math.PI * 2) * 20}deg`);
+          root.style.setProperty('--assembly-scale', String(1 - spread * .12));
+          root.style.setProperty('--stage-detail', String(.85 - spread * .5));
         });
       };
       const observer = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -66,7 +70,7 @@ export function PageMotion() {
     }
     setup();
     preference.addEventListener('change', setup);
-    return () => { cleanup(); preference.removeEventListener('change', setup); };
+    return () => { cleanup(); history.scrollRestoration = oldRestoration; preference.removeEventListener('change', setup); };
   }, []);
   return <><div className="pointer-aura" aria-hidden="true"/><div className="reading-progress" aria-hidden="true"/></>;
 }

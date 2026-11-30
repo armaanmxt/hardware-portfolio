@@ -17,6 +17,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-theme="dark">
+      <head><script dangerouslySetInnerHTML={{__html: `history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);`}}/></head>
       <body className="antialiased">{children}</body>
     </html>
   );

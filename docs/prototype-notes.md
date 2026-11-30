@@ -1,6 +1,6 @@
 # Signal study
 
-A quieter engineering portfolio: a compact project-card collection without diagrams, copper on deep green, an etched chip illustration with pointer tilt and scroll-driven rotation, and short expandable project notes. Experience comes before projects. Dark mode only.
+A quieter engineering portfolio: a selectable project index with one focused reading panel, copper on deep green, a persistent layered processor that separates, rotates, and reassembles through the full page scroll, and short expandable project notes. Experience comes before projects. Dark mode only.
 
 ## Project shortlist
 
@@ -29,3 +29,5 @@ The stealth role is listed only as Engineer, November 2026–Present, as supplie
 Motion uses a subtle pointer-following light, restrained chip tilt, scroll reveals, and a thin reading-progress line. Reduced-motion preferences disable these effects.
 
 The top navigation and divider are removed. The LinkedIn stealth logo retains its original mark, with its white outer corners masked against black. All seven selected projects remain available through the filters and expandable details.
+
+Revision 5 replaces repeated project cards with a desktop index and mobile selector. All seven projects remain. New loads clear stale section hashes and browser scroll restoration, so the page starts at the top. The official logo is used as a luminance mask to remove its black tile and white outer corners without replacing the mark.

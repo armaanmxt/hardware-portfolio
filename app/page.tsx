@@ -22,7 +22,7 @@ export default function Home() {
         <section id="experience" className="section experience-section">
           <div className="section-top"><h2>Experience<span>.</span></h2></div>
           <div className="experience-list">{experience.map(job=><article className="experience-row" key={job.id}>
-            {job.href ? <a className={`org-logo ${job.id}`} href={job.href} target="_blank" rel="noopener noreferrer" aria-label={job.company}><img src={job.logo} alt={job.company}/></a> : <span className={`org-logo ${job.id}`}><img src={job.logo} alt="Stealth Startup"/></span>}
+            {job.href ? <a className={`org-logo ${job.id}`} href={job.href} target="_blank" rel="noopener noreferrer" aria-label={job.company}><img src={job.logo} alt={job.company}/></a> : <span className={`org-logo ${job.id}`} role="img" aria-label={job.company}><img src={job.logo} alt=""/></span>}
             <div className="experience-copy"><div className="job-heading"><h3>{job.role}</h3><span className="date">{job.period}</span></div>{job.href ? <a className="company" href={job.href} target="_blank" rel="noopener noreferrer">{job.company}</a> : <span className="company">{job.company}</span>}{job.id === 'stealth' && <p className="job-description">{job.summary}</p>}{job.details.length > 0 && <details className="experience-details"><summary>More about the work <span aria-hidden="true">+</span></summary><ul>{job.details.map(detail=><li key={detail}>{detail}</li>)}</ul></details>}</div>
           </article>)}</div>
         </section>
