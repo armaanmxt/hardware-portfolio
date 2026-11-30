@@ -20,3 +20,37 @@ footer{border-top:1px solid var(--rule);padding:34px 0 28px;display:flex;align-i
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .school-link>span{white-space:nowrap}
+
+/* Revision: a quieter header, earlier experience, and a text-only project index. */
+.site-header{height:86px;justify-content:space-between}
+.site-header nav{margin-right:auto}
+.hero{padding-top:58px;padding-bottom:45px}
+.study-controls{justify-content:flex-end}
+.experience-section{border-top:1px solid var(--rule);padding-top:40px;padding-bottom:0}
+.work-section{padding-top:64px}
+.project-filters{flex-wrap:wrap;gap:8px 24px}
+.project-toolbar{align-items:flex-start}
+.project-count{padding-top:6px;white-space:nowrap}
+.work-row{display:block;position:relative;padding:28px 0;min-height:105px}
+.work-heading{padding-right:150px}
+.project-title-line{justify-content:flex-start}
+.project-title-line h3{font-size:34px}
+.project-details{margin:0}
+.project-details summary{position:absolute;right:0;top:36px;font-size:13px}
+.project-expanded{margin-top:25px;padding:0 0 0 24px;border-left:1px solid var(--accent);max-width:810px}
+.org-logo.stealth{background:#171717}
+@media(max-width:620px){
+ .site-header{height:76px}
+ .hero{padding-top:38px;padding-bottom:28px}
+ .experience-section{padding-top:32px}
+ .work-section{padding-top:43px}
+ .work-row{padding:23px 0;min-height:0}
+ .work-heading{padding-right:0}
+ .project-title-line{justify-content:space-between}
+ .project-title-line h3{font-size:28px}
+ .project-details{margin-top:12px}
+ .project-details summary{position:static;font-size:13px}
+ .project-expanded{margin-top:20px;padding-left:16px}
+ .project-filters{gap:6px 17px}
+ .project-toolbar{gap:12px}
+}

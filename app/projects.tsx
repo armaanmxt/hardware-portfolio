@@ -2,9 +2,8 @@
 
 import { useState } from 'react';
 import { projects, extensionStats } from '../content/portfolio';
-import { ProjectVisual } from './project-visual';
 
-const filters = ['All', 'Hardware', 'Robotics', 'Software'] as const;
+const filters = ['All', 'Hardware', 'Robotics', 'Software', 'Modeling'] as const;
 
 function GitHubIcon() {
   return <svg className="project-github" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.63 0c2.15-1.46 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>;
@@ -26,7 +25,6 @@ export function Projects() {
           <div className="project-title-line"><h3>{project.title}</h3>{project.href && <a className="github-link" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} on GitHub`}><GitHubIcon/></a>}</div>
           {project.status && <span className="project-status">{project.status}</span>}
         </div>
-        <div className="work-art"><ProjectVisual kind={project.visual}/></div>
         <details className="project-details">
           <summary>Learn more <span aria-hidden="true">+</span></summary>
           <div className="project-expanded"><p className="project-summary">{project.summary}</p>

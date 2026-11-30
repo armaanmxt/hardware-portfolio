@@ -26,6 +26,6 @@ export function SignalStudy() {
       <text x="345" y="327" className="study-label">COMPUTE</text>
       <circle cx="65" cy="111" r="2" fill="currentColor"/><circle cx="375" cy="242" r="2" fill="currentColor"/>
     </svg>
-    <div className="study-controls"><span>8 × 8 / signal study</span><button type="button" onClick={()=>setStep(value=>(value+1)%15)} aria-label="Advance the signal through the processing array">Step signal <span aria-hidden="true">＋</span></button></div>
+    <div className="study-controls"><button type="button" onClick={()=>setStep(value=>(value+1)%15)} aria-label="Advance the signal through the processing array">Step signal <span aria-hidden="true">＋</span></button></div>
   </div>;
 }

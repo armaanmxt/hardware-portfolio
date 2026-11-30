@@ -15,6 +15,11 @@ export const extensionStats = [
 ] as const;
 export const experience = [
   {
+    id: 'stealth', logo: '/logos/stealth.svg', company: 'Stealth Startup',
+    href: '', period: 'Nov 2026 – Present', role: 'Engineer',
+    summary: '', details: [],
+  },
+  {
     id: 'uwasic', logo: '/logos/uwasic.png', company: 'UWASIC',
     href: 'https://www.linkedin.com/company/uwasic/',
     period: 'Apr 2026 – Present', role: 'RTL Design & Verification Member',
@@ -108,6 +113,29 @@ export const projects = [
       'Built and published five extensions, taking them from an initial idea through interface design, implementation, store submission, and updates.',
       'Worked with browser APIs, local storage, and external services, balancing useful features with simple interfaces.',
       'The suite includes an extension awarded Chrome Web Store Featured placement.',
+    ],
+  },
+  {
+    category: 'Modeling', title: 'MEMS actuator modeling', status: '',
+    group: 'Modeling', visual: 'mems', href: '',
+    summary: 'MATLAB simulations of a MEMS cantilever actuator and other dynamic systems.',
+    meta: 'MATLAB · Numerical methods · Coursework',
+    details: [
+      'Modeled actuator motion through mass, damping, stiffness, and an oscillating force, expressing displacement and velocity as a first-order system.',
+      'Applied adaptive Dormand–Prince integration with error estimation, rejected steps, and variable step sizes; plotted the displacement response over time.',
+      'Used the same framework for RLC circuits, coupled differential equations, predator–prey dynamics, and the Lorenz system.',
+    ],
+  },
+  {
+    category: 'Software', title: 'Statistical distribution fitting', status: '',
+    group: 'Software', visual: 'distribution',
+    href: 'https://github.com/armaanmxt/Distribution-Fitting-Project---Armaan-Mathur',
+    summary: 'An interactive app for exploring how well probability distributions fit a dataset.',
+    meta: 'Python · Streamlit · SciPy · Data analysis',
+    details: [
+      'Fit 12 probability distributions to uploaded CSV data or manually entered values, with input cleaning and validation.',
+      'Added manual parameter controls, normalized histograms, and fitted density curves for comparing candidate models.',
+      'Displayed goodness-of-fit summaries, including Kolmogorov–Smirnov statistics and error metrics.',
     ],
   },
 ] as const;
