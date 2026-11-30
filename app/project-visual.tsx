@@ -5,8 +5,10 @@ const spiSignals = [
   { name: 'MOSI', levels: [0, ...spiByte.flatMap(bit => [bit, bit]), 0] },
 ];
 
-export function ProjectVisual({ kind }: { kind: 'cache' | 'fifo' | 'spi' | 'regression' | 'robotics' | 'extensions' }) {
+export function ProjectVisual({ kind }: { kind: 'cache' | 'fifo' | 'spi' | 'regression' | 'robotics' | 'extensions' | 'systolic' }) {
   switch (kind) {
+    case 'systolic':
+      return <figure className="systolic-visual"><div className="systolic-grid" role="img" aria-label="Eight by eight systolic array. Operands pass between neighbouring processing elements.">{Array.from({length:64},(_,i)=><span key={i} className={Math.floor(i/8)+i%8===6?'lit':''}/>)}</div><figcaption>INT8 in · INT32 accumulation</figcaption></figure>;
     case 'robotics':
       return <figure className="robot-visual">
         <svg viewBox="0 0 440 180" role="img" aria-label="Illustration of a camera locating an object and a three-joint robotic arm reaching toward it">

@@ -42,7 +42,12 @@ export const experience = [
 export const projects = [
   {
     category: 'Computer architecture', title: 'L1 cache controller', status: 'In progress',
-    summary: 'A 1 KB direct-mapped cache design exploring address decoding, tag comparison, and cache refills.',
+    summary: 'A direct-mapped L1 cache in SystemVerilog. Currently bringing the design to a Basys 3 FPGA.',
+    details: [
+      'Implemented 1 KB of storage across 64 lines, with 128-bit blocks and 32-bit addresses.',
+      'Used tag comparisons and valid bits for hit/miss detection, with an FSM that pauses CPU requests and refills a line on a miss.',
+      'Working on the Artix-7 version in Vivado, mapping cache storage to block RAM and reviewing resource use.',
+    ],
     meta: 'SystemVerilog · Computer architecture',
     group: 'Hardware',
     visual: 'cache',
@@ -62,12 +67,15 @@ export const projects = [
     ],
   },
   {
-    category: 'Digital design', title: 'Parameterized synchronous FIFO', status: '',
-    summary: 'Configurable data width and depth, circular pointers, occupancy tracking, and full/empty flags.',
-    meta: 'SystemVerilog · cocotb',
-    group: 'Hardware',
-    visual: 'fifo',
-    href: 'https://github.com/armaanmxt/parameterized-synchronous-fifo',
+    category: 'AI hardware', title: 'INT8 systolic array', status: '',
+    summary: 'An 8 × 8 array of processing elements for the matrix multiplication at the heart of inference.',
+    meta: 'SystemVerilog · Python · cocotb', group: 'Hardware', visual: 'systolic', href: '',
+    details: [
+      'Built a parameterized output-stationary array with 64 processing elements, signed 8-bit operands, and 32-bit accumulation.',
+      'Pipelined operands east and south through the grid, with skew delays, enable-based stalls, and a separate result-drain path.',
+      'Created Python reference models and self-checking cocotb tests for signed values, reset, stalls, and consecutive operations.',
+      'This is the compute datapath of an inference accelerator; the current work is RTL and simulation.',
+    ],
   },
   {
     category: 'Hardware interfaces', title: 'SPI-controlled PWM peripheral', status: '',
@@ -75,7 +83,12 @@ export const projects = [
     meta: 'SystemVerilog · cocotb · SPI / PWM',
     group: 'Hardware',
     visual: 'spi',
-    href: '',
+    href: 'https://github.com/armaanmxt/UW-ASIC',
+    details: [
+      'Designed an SPI Mode 0 interface with 16-bit commands and five control registers.',
+      'Implemented 16 digital outputs, per-channel PWM enables, and 8-bit duty-cycle control.',
+      'Used cocotb tests for register writes, invalid commands, reset, and duty-cycle boundaries.',
+    ],
   },
   {
     category: 'Verification & tooling', title: 'Python RTL regression tool', status: '',
@@ -94,7 +107,7 @@ export const projects = [
     details: [
       'Built and published five extensions, taking them from an initial idea through interface design, implementation, store submission, and updates.',
       'Worked with browser APIs, local storage, and external services, balancing useful features with simple interfaces.',
-      'Used store analytics and user feedback to understand discovery and guide improvements after launch.',
+      'The suite includes an extension awarded Chrome Web Store Featured placement.',
     ],
   },
 ] as const;

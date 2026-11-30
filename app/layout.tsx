@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import "./globals.css";
-import "./motion.css";
-import "./refresh.css";
+import "./prototype.css";
 
 const restoreTheme = `
   try {
@@ -12,7 +10,7 @@ const restoreTheme = `
 `;
 
 export const metadata: Metadata = {
-  title: "Armaan Mathur — Hardware, robotics & software",
+  title: "Armaan Mathur | Hardware, robotics & software",
   description: "Nanotechnology Engineering at Waterloo. Hardware, computer architecture, robotics, and software. Selected projects and experience at OPG and UWASIC.",
   icons: {
     icon: "/favicon.svg",

@@ -4,27 +4,31 @@
 
 Hardware, robotics, and a few things I’ve shipped.
 
-## Make it yours
+## Edit
 
-- Content → `content/portfolio.ts`
-- Intro → `app/page.tsx`
-- Styling → `app/globals.css`
-- Draft gallery styling → `app/refresh.css`
-- Resume → `public/resume.pdf`
-
-## Run locally
+- Content: `content/portfolio.ts`
+- Page: `app/page.tsx`
+- Design: `app/prototype.css`
+- Chip sketch: `app/signal-study.tsx`
+- Resume: `public/resume.pdf`
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Built with Next.js and TypeScript. Hosted on Vercel.
+Next.js, TypeScript, Vercel.
 
-## Drafts & versions
+## Versions
 
-Work on a branch, preview locally, then merge into `main` when it’s ready. Only `main` updates the live site.
+This branch is a prototype. The live site stays on `main`.
 
-The current refresh lives on `draft/broader-portfolio`. The previous design is saved as `portfolio-before-refresh-2026-11-30` (`aa0f803`). These references are local until pushed.
+| Version | Git reference |
+| --- | --- |
+| Original live design | `portfolio-before-refresh-2026-11-30` |
+| First gallery draft | `portfolio-refresh-draft-v1` |
+| Signal study prototype | `prototype/signal-study` |
 
-To revisit an old design safely, create a new branch from its commit or tag. To undo a published change, revert its commit; the history stays intact. Vercel also keeps past production deployments for a quick rollback.
+Make changes on a branch, preview them, then merge into `main` when ready. To revisit a version, create a branch from its tag. To undo a published change, revert the commit. Nothing needs to be overwritten.
+
+[Design and project choices](docs/prototype-notes.md)

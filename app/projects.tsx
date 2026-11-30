@@ -20,23 +20,21 @@ export function Projects() {
       </div>
       <span className="project-count" role="status">{visible.length} {visible.length === 1 ? 'project' : 'projects'}</span>
     </div>
-    <div className="project-grid">
-      {visible.map(project => <article className={`project-card work-card work-${project.visual}`} key={project.title}>
-        <div className="card-visual"><ProjectVisual kind={project.visual}/></div>
-        <div className="card-copy">
-          <div className="card-heading"><h3>{project.title}</h3>{project.href && <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} on GitHub`}><GitHubIcon/></a>}</div>
-          {project.status && <span className="project-status"><i aria-hidden="true"/>{project.status}</span>}
-          <details className="project-details">
-            <summary>Learn more <span aria-hidden="true">+</span></summary>
-            <p>{project.summary}</p>
-            {project.visual === 'extensions' && <>
-              <dl className="extension-stats">{extensionStats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl>
-              <p className="stats-note">Cumulative across all five extensions. Rounded Chrome Web Store figures, checked November 30, 2026; reports through November 27–28. Installs are installation events, not unique users.</p>
-            </>}
-            {'details' in project && <ul className="project-notes">{project.details.map(detail => <li key={detail}>{detail}</li>)}</ul>}
-            <div className="project-tags">{project.meta.split(' · ').map(tag => <span key={tag}>{tag}</span>)}</div>
-          </details>
+    <div className="work-list">
+      {visible.map(project => <article className={`work-row work-${project.visual}`} key={project.title}>
+        <div className="work-heading">
+          <div className="project-title-line"><h3>{project.title}</h3>{project.href && <a className="github-link" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} on GitHub`}><GitHubIcon/></a>}</div>
+          {project.status && <span className="project-status">{project.status}</span>}
         </div>
+        <div className="work-art"><ProjectVisual kind={project.visual}/></div>
+        <details className="project-details">
+          <summary>Learn more <span aria-hidden="true">+</span></summary>
+          <div className="project-expanded"><p className="project-summary">{project.summary}</p>
+            {project.visual === 'extensions' && <dl className="extension-stats">{extensionStats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl>}
+            {'details' in project && <ul className="project-notes">{project.details.map(detail => <li key={detail}>{detail}</li>)}</ul>}
+            <p className="project-tools">{project.meta}</p>
+          </div>
+        </details>
       </article>)}
     </div>
   </>;

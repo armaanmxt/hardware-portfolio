@@ -1,0 +1,24 @@
+# Signal study
+
+A quieter engineering portfolio: open rows instead of cards, copper on deep green, an isometric chip you can step through, and short expandable project notes. Dark mode is the default.
+
+## Project shortlist
+
+| Project | Why it earns a place |
+| --- | --- |
+| L1 cache controller | The strongest current computer-architecture story. FPGA work remains marked in progress. |
+| Vision-guided robotic arm | Connects embedded control, mechanics, and computer vision in one prototype. Its dashboard and vision pipeline stay together. |
+| INT8 systolic array | Makes the AI-hardware interest concrete: an actual parameterized datapath, Python models, and cocotb tests. Described as RTL/simulation, not a complete deployed CNN system. |
+| SPI-controlled PWM peripheral | A focused hardware-interface design with register logic, multiple outputs, and boundary tests. |
+| Python RTL regression tool | Shows verification tooling and recorded results alongside the hardware. |
+| Published Chrome extensions | Shows product delivery and adoption, grouped anonymously so it supports the engineering focus. |
+
+The synchronous FIFO is a useful alternate, but overlaps the RTL work above. The fault-tolerant controller could be another strong alternate once its source and test artifacts are reviewed. Leave the nanoparticle analyzer, early concepts, and empty repository leads out for now. No separate entries for parts of the same arm.
+
+Source: the supplied November 2026 master project bank, public project repositories, and the local systolic-array RTL/model/test files. The bank is a selection aid, not a claim that every project was rerun. This site build does not rerun the engineering projects.
+
+Extension figures use the dashboard totals already reviewed: approximately 6.9K installs, 413K impressions, and 6K listing views across five published products. Detailed reporting notes stay out of the page copy.
+
+## References
+
+The typography and negative space draw on [Build AI](https://www.build.ai/), [Najib Mikati](https://najibmikati.info/), and [Zain Khan](https://zainkhan.dev/). The idea of a personal interactive detail draws on [Rohanth Marem](https://rohanth.com/) and [Victor Huang](https://www.victor-huang.ca/). The chip drawing and layout are original to this prototype.
