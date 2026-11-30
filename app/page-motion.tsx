@@ -24,6 +24,13 @@ export function PageMotion() {
       const onScroll = () => {
         cancelAnimationFrame(scrollFrame);
         scrollFrame = requestAnimationFrame(() => {
+          const hero = document.querySelector('.hero');
+          const travel = hero ? Math.max(hero.getBoundingClientRect().height, 1) : innerHeight;
+          const progress = Math.min(1, Math.max(0, scrollY / travel));
+          root.style.setProperty('--chip-scroll-y', `${progress * 95}px`);
+          root.style.setProperty('--chip-scroll-rz', `${-16 + progress * 54}deg`);
+          root.style.setProperty('--chip-scroll-rx', `${progress * 38}deg`);
+          root.style.setProperty('--chip-scroll-scale', String(1 - progress * .14));
           const distance = root.scrollHeight - innerHeight;
           root.style.setProperty('--reading-progress', String(distance > 0 ? scrollY / distance : 0));
         });

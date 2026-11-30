@@ -8,11 +8,6 @@ export default function Home() {
     <PageMotion/>
     <a className="skip" href="#about">Skip to content</a>
     <div className="site-wrap">
-      <header className="site-header">
-
-        <nav aria-label="Sections"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
-
-      </header>
       <main>
         <section id="about" className="hero">
           <div className="hero-copy">

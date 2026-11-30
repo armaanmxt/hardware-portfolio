@@ -76,3 +76,23 @@ footer{border-top:1px solid var(--rule);padding:34px 0 28px;display:flex;align-i
 @media(prefers-reduced-motion:reduce){.reading-progress{display:none}}
 
 .pointer-aura{z-index:0}.site-wrap{position:relative;z-index:1}
+
+/* Scroll choreography and a compact project collection. */
+.hero{padding-top:72px}
+.org-logo.stealth{background:#000;overflow:hidden}
+.org-logo.stealth img{mix-blend-mode:lighten;clip-path:circle(49% at 50% 50%);object-fit:contain}
+.silicon-chip{transform:translateY(var(--chip-scroll-y,0px)) rotateX(calc(var(--chip-rx,0deg) + var(--chip-scroll-rx,0deg))) rotateY(var(--chip-ry,0deg)) rotateZ(var(--chip-scroll-rz,-16deg)) scale(var(--chip-scroll-scale,1))}
+.work-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-top:22px;align-items:start}
+.work-row{min-height:184px;padding:26px 26px 22px;border:1px solid var(--rule);border-radius:5px;background:linear-gradient(145deg,rgba(184,193,157,.035),transparent 75%);display:flex;flex-direction:column;justify-content:space-between;gap:25px}
+.work-heading{padding-right:0}
+.project-title-line{justify-content:space-between;align-items:flex-start;gap:18px}
+.project-title-line h3{font-size:31px;line-height:1.16;max-width:340px}
+.project-status{margin-top:12px}
+.project-details{margin:0}
+.project-details summary{position:static;width:100%;justify-content:space-between;font-size:13px}
+.work-row:has(.project-details[open]){grid-column:1/-1}
+.project-expanded{margin:22px 0 2px;padding-left:20px}
+.work-row:hover{border-color:#53604b}
+@media(prefers-reduced-motion:no-preference){.work-row{transition:opacity .65s ease,translate .65s cubic-bezier(.2,.7,.2,1),border-color .2s ease}.silicon-chip{transition:transform .18s linear}}
+@media(max-width:620px){.hero{padding-top:42px}.work-list{grid-template-columns:1fr;gap:12px}.work-row{min-height:151px;padding:23px;gap:24px}.project-title-line h3{font-size:29px}.work-row:has(.project-details[open]){grid-column:auto}}
+@media(prefers-reduced-motion:reduce){.silicon-chip{transform:rotateZ(-16deg)}}
