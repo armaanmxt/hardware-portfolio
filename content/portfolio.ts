@@ -17,7 +17,7 @@ export const experience = [
   {
     id: 'stealth', logo: '/logos/stealth-linkedin.png', company: 'Stealth Startup',
     href: '', period: 'Nov 2026 – Present', role: 'Engineer',
-    summary: 'Inference hardware', details: [],
+    summary: 'FPGA-powered inference at the edge for scientific instruments.', details: [],
   },
   {
     id: 'uwasic', logo: '/logos/uwasic.png', company: 'UWASIC',
