@@ -13,7 +13,7 @@ export function Projects() {
   const project = projects[selected];
   return <div className="project-explorer">
     <nav className="project-index" aria-label="Choose a project">
-      {projects.map((item,index)=><button type="button" key={item.title} aria-pressed={selected === index} aria-controls="project-spotlight" onClick={()=>setSelected(index)}>{item.title}<span aria-hidden="true">{selected === index ? '−' : '+'}</span></button>)}
+      {projects.map((item,index)=><button type="button" key={item.title} aria-pressed={selected === index} aria-controls="project-spotlight" onClick={()=>setSelected(index)}>{item.title}<span className="selection-mark" aria-hidden="true"/></button>)}
     </nav>
     <label className="project-picker">Choose a project<select value={selected} onChange={event=>setSelected(Number(event.target.value))}>{projects.map((item,index)=><option key={item.title} value={index}>{item.title}</option>)}</select></label>
     <article className={`project-spotlight work-${project.visual}`} id="project-spotlight" key={project.title} aria-live="polite">

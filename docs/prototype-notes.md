@@ -31,3 +31,5 @@ Motion uses a subtle pointer-following light, restrained chip tilt, scroll revea
 The top navigation and divider are removed. The LinkedIn stealth logo retains its original mark, with its white outer corners masked against black. All seven selected projects remain available through the filters and expandable details.
 
 Revision 5 replaces repeated project cards with a desktop index and mobile selector. All seven projects remain. New loads clear stale section hashes and browser scroll restoration, so the page starts at the top. The official logo is used as a luminance mask to remove its black tile and white outer corners without replacing the mark.
+
+Revision 6 restores the parameterized synchronous FIFO in second place, keeps extensions third, and moves the arm to sixth. The explorer uses a clearer selected state and framed reading panel, with more consistent spacing and a sticky desktop panel. The processor illustration and animation are unchanged.
