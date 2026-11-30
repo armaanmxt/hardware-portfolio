@@ -21,13 +21,14 @@ Next.js, TypeScript, Vercel.
 
 ## Versions
 
-This branch is a prototype. The live site stays on `main`.
+The approved portfolio lives on `main` and publishes to Vercel.
 
 | Version | Git reference |
 | --- | --- |
 | Original live design | `portfolio-before-refresh-2026-11-30` |
 | First gallery draft | `portfolio-refresh-draft-v1` |
-| Signal study prototype | `prototype/signal-study` |
+| Approved design | `main` |
+| Saved prototype history | `prototype/signal-study` |
 
 Make changes on a branch, preview them, then merge into `main` when ready. To revisit a version, create a branch from its tag. To undo a published change, revert the commit. Nothing needs to be overwritten.
 
