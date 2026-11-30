@@ -5,6 +5,14 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/armaan-mathur/',
   resume: '/resume.pdf',
 };
+// Chrome Web Store dashboard, checked Nov 30, 2026. Values are rounded
+// aggregates over the last-five-years view, covering all five publication dates.
+export const extensionStats = [
+  { value: '5', label: 'Published extensions' },
+  { value: '~6.9K', label: 'Installs' },
+  { value: '~413K', label: 'Store impressions' },
+  { value: '~6K', label: 'Listing page views' },
+] as const;
 export const experience = [
   {
     id: 'uwasic', logo: '/logos/uwasic.png', company: 'UWASIC',
@@ -12,6 +20,7 @@ export const experience = [
     period: 'Apr 2026 – Present', role: 'RTL Design & Verification Member',
     summary: '10 Gb/s Ethernet PCS · 64b/66b encoding · RTL verification',
     details: [
+      'Currently working on ray tracing with UWASIC, after contributing to the team’s FPGA-based Ethernet project.',
       'Developed synthesizable SystemVerilog RTL for a 10 Gigabit Ethernet PCS encoder, converting 64-bit XGMII data and control inputs into 66-bit blocks.',
       'Implemented 64b/66b encoding across 14 data and control block formats, including sync headers, start/terminate handling, and deterministic error handling.',
       'Built self-checking SystemVerilog testbenches for directed and boundary cases, including encoder–decoder round trips, byte alignment, and malformed inputs.',
@@ -35,13 +44,28 @@ export const projects = [
     category: 'Computer architecture', title: 'L1 cache controller', status: 'In progress',
     summary: 'A 1 KB direct-mapped cache design exploring address decoding, tag comparison, and cache refills.',
     meta: 'SystemVerilog · Computer architecture',
+    group: 'Hardware',
     visual: 'cache',
     href: 'https://github.com/armaanmxt/L1-Cache-Controller-',
+  },
+  {
+    category: 'Robotics', title: 'Vision-guided robotic arm', status: '',
+    group: 'Robotics',
+    summary: 'A farming-oriented robotic arm prototype connecting object detection, camera calibration, and embedded servo control.',
+    meta: 'Python · YOLOv8 · OpenCV · ESP32', visual: 'robotics',
+    href: 'https://github.com/armaanmxt/A.U.R.A.-Farm',
+    details: [
+      'Vision: YOLOv8 identifies objects in the camera feed; OpenCV also supports colour-based detection. Bounding boxes and centroids locate the target.',
+      'Geometry: camera-to-table calibration maps pixels into physical coordinates. An inverse-kinematics module calculates joint angles and bounded servo commands.',
+      'Control: serial commands connect Python to an ESP32 driving three MG996R servos for the base, shoulder, and elbow. The current pickup routine uses a predefined motion sequence.',
+      'Interface: a React dashboard explores task prioritisation using simulated weather, soil, and plant-health data. The project brings perception, planning, and physical control into one prototype.',
+    ],
   },
   {
     category: 'Digital design', title: 'Parameterized synchronous FIFO', status: '',
     summary: 'Configurable data width and depth, circular pointers, occupancy tracking, and full/empty flags.',
     meta: 'SystemVerilog · cocotb',
+    group: 'Hardware',
     visual: 'fifo',
     href: 'https://github.com/armaanmxt/parameterized-synchronous-fifo',
   },
@@ -49,6 +73,7 @@ export const projects = [
     category: 'Hardware interfaces', title: 'SPI-controlled PWM peripheral', status: '',
     summary: 'An SPI Mode 0 peripheral with memory-mapped control of 16 digital outputs and 16 PWM channels.',
     meta: 'SystemVerilog · cocotb · SPI / PWM',
+    group: 'Hardware',
     visual: 'spi',
     href: '',
   },
@@ -56,7 +81,20 @@ export const projects = [
     category: 'Verification & tooling', title: 'Python RTL regression tool', status: '',
     summary: 'JSON-configured RTL simulations with automated compilation and consolidated pass/fail reports.',
     meta: 'Python · Icarus Verilog',
+    group: 'Software',
     visual: 'regression',
     href: 'https://github.com/armaanmxt/python-rtl-regression-tool',
+  },
+  {
+    category: 'Software', title: 'Chrome extensions', status: '',
+    group: 'Software',
+    summary: 'Five published browser tools built around small, everyday problems: organising files, finding information, and reducing repetitive work.',
+    meta: 'JavaScript · Chrome APIs · Product development', visual: 'extensions',
+    href: '',
+    details: [
+      'Built and published five extensions, taking them from an initial idea through interface design, implementation, store submission, and updates.',
+      'Worked with browser APIs, local storage, and external services, balancing useful features with simple interfaces.',
+      'Used store analytics and user feedback to understand discovery and guide improvements after launch.',
+    ],
   },
 ] as const;

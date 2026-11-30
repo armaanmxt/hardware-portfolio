@@ -5,8 +5,30 @@ const spiSignals = [
   { name: 'MOSI', levels: [0, ...spiByte.flatMap(bit => [bit, bit]), 0] },
 ];
 
-export function ProjectVisual({ kind }: { kind: 'cache' | 'fifo' | 'spi' | 'regression' }) {
+export function ProjectVisual({ kind }: { kind: 'cache' | 'fifo' | 'spi' | 'regression' | 'robotics' | 'extensions' }) {
   switch (kind) {
+    case 'robotics':
+      return <figure className="robot-visual">
+        <svg viewBox="0 0 440 180" role="img" aria-label="Illustration of a camera locating an object and a three-joint robotic arm reaching toward it">
+          <defs><pattern id="robot-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="currentColor" strokeOpacity=".08"/></pattern></defs>
+          <rect width="440" height="180" fill="url(#robot-grid)"/>
+          <path d="M25 151H415" stroke="currentColor" strokeOpacity=".2"/>
+          <path d="M92 145V126L146 67L223 93L260 128" fill="none" stroke="currentColor" strokeWidth="11" strokeLinejoin="round"/>
+          <path d="M74 150H111M245 132L262 126L272 141" fill="none" stroke="currentColor" strokeWidth="5"/>
+          {[ [92,126], [146,67], [223,93] ].map(([cx,cy])=><circle key={cx} cx={cx} cy={cy} r="8" className="arm-joint" stroke="currentColor" strokeWidth="2"/>)}
+          <path d="M321 41L279 118M321 41L358 118" fill="none" stroke="currentColor" strokeDasharray="3 5" opacity=".3"/>
+          <rect x="308" y="26" width="27" height="20" rx="4" fill="none" stroke="currentColor"/><circle cx="321" cy="36" r="5" fill="none" stroke="currentColor"/>
+          <rect x="293" y="104" width="44" height="44" rx="2" fill="none" stroke="currentColor" strokeDasharray="6 4"/>
+          <rect x="307" y="117" width="16" height="28" rx="5" fill="currentColor" opacity=".3"/>
+          <text x="293" y="96" fill="currentColor" fontSize="9" fontFamily="monospace">TARGET</text>
+        </svg>
+        <figcaption>Perception → coordinates → motion</figcaption>
+      </figure>;
+    case 'extensions':
+      return <div className="extension-visual" role="img" aria-label="Five published Chrome extensions">
+        <div className="mini-browser"><div className="browser-chrome"><i/><i/><i/><span/></div><div className="extension-tiles">{['▤','⌕','↗','◈','≡'].map((symbol,index)=><span key={index}>{symbol}</span>)}</div><div className="browser-lines"><i/><i/></div></div>
+        <span className="visual-caption">Five ideas. Shipped to the browser.</span>
+      </div>;
     case 'cache':
       return (
         <div className="architecture" role="img" aria-label="Cache read path: CPU, L1 cache, and memory">
