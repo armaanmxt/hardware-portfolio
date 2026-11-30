@@ -1,12 +1,27 @@
 import type { Metadata } from "next";
 import "./prototype.css";
 
+const title = 'Armaan Mathur';
+const description = 'Hardware, robotics & software.';
 export const metadata: Metadata = {
-  title: "Armaan Mathur | Hardware, robotics & software",
-  description: "Nanotechnology Engineering at Waterloo. Hardware, computer architecture, robotics, and software. Selected projects and experience at OPG and UWASIC.",
+  metadataBase: new URL('https://armaanmathur.com'),
+  title,
+  description,
+  openGraph: {
+    title, description, url: '/', siteName: title, type: 'website',
+    images: [{ url: '/social-preview-v1.png', width: 1200, height: 630, alt: 'Armaan Mathur - armaanmathur.com' }],
+  },
+  twitter: {
+    card: 'summary_large_image', title, description,
+    images: ['/social-preview-v1.png'],
+  },
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: [
+      { url: '/favicon.svg?v=2', type: 'image/svg+xml' },
+      { url: '/favicon-32.png?v=2', type: 'image/png', sizes: '32x32' },
+    ],
+    shortcut: '/favicon.ico?v=2',
+    apple: '/apple-touch-icon.png?v=2',
   },
 };
 

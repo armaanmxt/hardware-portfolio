@@ -11,6 +11,8 @@ Hardware, robotics, and a few things I’ve shipped.
 - Design: `app/prototype.css`
 - Chip sketch: `app/signal-study.tsx`
 - Resume: `public/resume.pdf`
+- Link preview: `app/layout.tsx` and `public/social-preview-v1.png`
+- Browser icon: `public/favicon.svg`
 
 ```sh
 npm ci
