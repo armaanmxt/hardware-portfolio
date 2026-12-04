@@ -15,6 +15,11 @@ export const extensionStats = [
 ] as const;
 export const experience = [
   {
+    id: 'ciena', logo: '/logos/ciena.png', company: 'Ciena',
+    href: 'https://www.ciena.com/', period: 'Winter 2027', role: 'ASIC Engineering Intern',
+    summary: 'Incoming W27', details: [],
+  },
+  {
     id: 'stealth', logo: '/logos/stealth-linkedin.png', company: 'Stealth Startup',
     href: '', period: 'Nov 2026 – Present', role: 'Engineer',
     summary: 'FPGA-powered inference at the edge for scientific instruments.', details: [],
