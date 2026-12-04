@@ -28,13 +28,20 @@ export const experience = [
     id: 'uwasic', logo: '/logos/uwasic.png', company: 'UWASIC',
     href: 'https://www.linkedin.com/company/uwasic/',
     period: 'Apr 2026 – Present', role: 'RTL Design & Verification Member',
-    summary: '10 Gb/s Ethernet PCS · 64b/66b encoding · RTL verification',
+    summary: 'Camera ASIC · ISP research · RTL verification',
     details: [
-      'Currently working on ray tracing with UWASIC, after contributing to the team’s FPGA-based Ethernet project.',
-      'Developed synthesizable SystemVerilog RTL for a 10 Gigabit Ethernet PCS encoder, converting 64-bit XGMII data and control inputs into 66-bit blocks.',
-      'Implemented 64b/66b encoding across 14 data and control block formats, including sync headers, start/terminate handling, and deterministic error handling.',
-      'Built self-checking SystemVerilog testbenches for directed and boundary cases, including encoder–decoder round trips, byte alignment, and malformed inputs.',
-      'Debugged interfaces across PCS, MAC, and packet-parser blocks through simulation and waveform analysis, and reviewed RTL changes through Git.',
+      {
+        label: 'Camera ASIC — current',
+        text: 'Contributing to image signal processing (ISP) architecture research, exploring Bayer demosaicing, streaming pixel pipelines, and line-buffer requirements with attention to throughput and on-chip memory constraints.',
+      },
+      {
+        label: 'TinyTracer ray tracer',
+        text: 'Developed self-checking cocotb verification for a fixed-point multiplier, covering signed arithmetic, rounding, saturation, and two numeric formats. Validated 10,480 directed and randomized test cases against the RTL using Verilator.',
+      },
+      {
+        label: '10 Gb/s Ethernet',
+        text: 'Developed synthesizable SystemVerilog RTL for a 64b/66b PCS encoder, implementing 14 data and control block formats. Built self-checking testbenches for directed, boundary, and malformed-input cases, and debugged block interfaces through simulation and waveform analysis.',
+      },
     ],
   },
   {

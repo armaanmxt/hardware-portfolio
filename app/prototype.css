@@ -161,3 +161,5 @@ footer{border-top:1px solid var(--rule);padding:34px 0 28px;display:flex;align-i
 .project-spotlight{min-height:0;padding-bottom:24px}
 .spotlight-summary{margin-bottom:20px}
 .spotlight-details{padding-top:15px}
+
+.experience-details li>strong{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}.experience-details li:has(>strong){margin-block:18px}
