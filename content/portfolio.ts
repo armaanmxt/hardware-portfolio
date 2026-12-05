@@ -42,6 +42,10 @@ export const experience = [
         label: '10 Gb/s Ethernet',
         text: 'Developed synthesizable SystemVerilog RTL for a 64b/66b PCS encoder, implementing 14 data and control block formats. Built self-checking testbenches for directed, boundary, and malformed-input cases, and debugged block interfaces through simulation and waveform analysis.',
       },
+      {
+        label: 'SPI peripheral — onboarding',
+        text: 'Designed synthesizable SystemVerilog RTL for an SPI Mode 0 peripheral with 16-bit commands, register decoding, and control of 16 digital outputs and 16 PWM channels. Built self-checking cocotb tests for register writes, invalid commands, reset, and duty-cycle boundaries.',
+      },
     ],
   },
   {
