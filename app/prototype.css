@@ -163,3 +163,5 @@ footer{border-top:1px solid var(--rule);padding:34px 0 28px;display:flex;align-i
 .spotlight-details{padding-top:15px}
 
 .experience-details li>strong{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}.experience-details li:has(>strong){margin-block:18px}
+
+.experience-detail-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 14px;margin-bottom:4px}.experience-detail-heading strong{font-weight:600;color:var(--ink)}.experience-source{font-size:12px;color:var(--accent);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}.experience-details li:has(.experience-detail-heading){margin-block:18px}

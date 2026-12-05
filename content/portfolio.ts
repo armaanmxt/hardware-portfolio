@@ -36,14 +36,17 @@ export const experience = [
       },
       {
         label: 'TinyTracer ray tracer',
+        href: 'https://github.com/UW-ASIC/TinyTracer/pull/42',
         text: 'Developed self-checking cocotb verification for a fixed-point multiplier, covering signed arithmetic, rounding, saturation, and two numeric formats. Validated 10,480 directed and randomized test cases against the RTL using Verilator.',
       },
       {
         label: '10 Gb/s Ethernet',
+        href: 'https://github.com/UW-ASIC/10G-Ethernet-Parser/blob/main/RTL/PCS/encoder.sv',
         text: 'Developed synthesizable SystemVerilog RTL for a 64b/66b PCS encoder, implementing 14 data and control block formats. Built self-checking testbenches for directed, boundary, and malformed-input cases, and debugged block interfaces through simulation and waveform analysis.',
       },
       {
         label: 'SPI peripheral — onboarding',
+        href: 'https://github.com/armaanmxt/UW-ASIC',
         text: 'Designed synthesizable SystemVerilog RTL for an SPI Mode 0 peripheral with 16-bit commands, register decoding, and control of 16 digital outputs and 16 PWM channels. Built self-checking cocotb tests for register writes, invalid commands, reset, and duty-cycle boundaries.',
       },
     ],
