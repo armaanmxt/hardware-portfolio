@@ -32,6 +32,8 @@ export const experience = [
     details: [
       {
         label: 'Camera ASIC — current',
+        href: 'https://docs.uwasic.com/doc/camera-asic-LbW5cGO1Vz',
+        linkLabel: 'Docs',
         text: 'Contributing to image signal processing (ISP) architecture research, exploring Bayer demosaicing, streaming pixel pipelines, and line-buffer requirements with attention to throughput and on-chip memory constraints.',
       },
       {
