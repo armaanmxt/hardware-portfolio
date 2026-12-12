@@ -14,6 +14,7 @@ export default function Home() {
             <h1>Armaan <em>Mathur.</em></h1>
             <p className="hero-intro">I’m a Nanotechnology Engineering student at the <a className="school-link" href="https://uwaterloo.ca/" target="_blank" rel="noopener noreferrer">University of <span>Waterloo <img src="/logos/waterloo.png" alt=""/></span></a>.</p>
             <p className="hero-interests">Interested in <mark>digital hardware, computer architecture, and verification</mark>. Also curious about computer vision and what it takes to run AI on real hardware.</p>
+            <p className="hero-availability">Looking for <strong>Fall 2027 co-ops</strong>, and open to Summer 2027 opportunities.</p>
             <div className="hero-links"><a href={profile.resume} target="_blank" rel="noopener noreferrer">Resume</a><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
           </div>
           <SignalStudy/>
