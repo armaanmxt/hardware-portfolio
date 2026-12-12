@@ -17,7 +17,7 @@ export const experience = [
   {
     id: 'ciena', logo: '/logos/ciena.png', company: 'Ciena',
     href: 'https://www.ciena.com/', period: 'Winter 2027', role: 'ASIC Engineering Intern',
-    summary: 'Incoming Winter 2027', details: [],
+    summary: 'Incoming Winter 2027 · 4-month co-op', details: [],
   },
   {
     id: 'stealth', logo: '/logos/stealth-linkedin.png', company: 'Stealth Startup',
