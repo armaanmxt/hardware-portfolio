@@ -21,6 +21,12 @@ export function PageMotion() {
         pointerFrame = requestAnimationFrame(() => {
           root.style.setProperty('--pointer-x', `${event.clientX}px`);
           root.style.setProperty('--pointer-y', `${event.clientY}px`);
+          const card = (event.target as Element).closest('.project-card');
+          if (card instanceof HTMLElement) {
+            const bounds = card.getBoundingClientRect();
+            card.style.setProperty('--card-x', `${event.clientX - bounds.left}px`);
+            card.style.setProperty('--card-y', `${event.clientY - bounds.top}px`);
+          }
         });
       };
       const onScroll = () => {
@@ -38,7 +44,7 @@ export function PageMotion() {
         }
       }), {threshold: .08});
       const observe = () => {
-        document.querySelectorAll('.section-top,.work-row,.experience-row').forEach(element => {
+        document.querySelectorAll('.section-top,.project-card,.experience-row').forEach(element => {
           if (element.hasAttribute('data-reveal')) return;
           element.setAttribute('data-reveal', 'pending');
           observer.observe(element);

@@ -9,22 +9,28 @@ function GitHubIcon() {
 }
 
 export function Projects() {
-  const [selected, setSelected] = useState(0);
-  const project = projects[selected];
-  return <div className="project-explorer">
-    <nav className="project-index" aria-label="Choose a project">
-      {projects.map((item,index)=><button type="button" key={item.title} aria-pressed={selected === index} aria-controls="project-spotlight" onClick={()=>setSelected(index)}>{item.title}<span className="selection-mark" aria-hidden="true"/></button>)}
-    </nav>
-    <label className="project-picker">Choose a project<select value={selected} onChange={event=>setSelected(Number(event.target.value))}>{projects.map((item,index)=><option key={item.title} value={index}>{item.title}</option>)}</select></label>
-    <article className={`project-spotlight work-${project.visual}`} id="project-spotlight" key={project.title} aria-live="polite">
-      <div className="spotlight-title"><h3>{project.title}</h3>{project.href && <a className="github-link" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} on GitHub`}><GitHubIcon/></a>}</div>
-      {project.status && <span className="project-status">{project.status}</span>}
-      <p className="spotlight-summary">{project.summary}</p>
-      {project.visual === 'extensions' && <dl className="extension-stats">{extensionStats.map(stat=><div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl>}
-      <details className="spotlight-details"><summary>More about the build <span aria-hidden="true">+</span></summary>
-        {'details' in project && <ul className="project-notes">{project.details.map(detail=><li key={detail}>{detail}</li>)}</ul>}
-        <p className="project-tools">{project.meta}</p>
-      </details>
-    </article>
-  </div>;
+  const [filter, setFilter] = useState('All');
+  const [expanded, setExpanded] = useState<string[]>([]);
+  const groups = ['All', ...new Set(projects.map(project => project.group))];
+  function toggle(title: string) {
+    setExpanded(current => current.includes(title) ? current.filter(item => item !== title) : [...current, title]);
+  }
+  return <>
+    <div className="project-filters" role="group" aria-label="Filter projects">{groups.map(group => <button key={group} type="button" aria-pressed={filter === group} onClick={() => setFilter(group)}>{group}</button>)}</div>
+    <div className="project-grid">{projects.filter(project => filter === 'All' || project.group === filter).map(project => {
+      const open = expanded.includes(project.title);
+      const panelId = `build-${project.visual}`;
+      return <article className={`project-card work-${project.visual}`} key={project.title} data-open={open}>
+        <div className="project-title"><h3>{project.title}</h3>{project.href && <a className="github-link" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} on GitHub`}><GitHubIcon/></a>}</div>
+        {project.status && <span className="project-status"><span aria-hidden="true"/> {project.status}</span>}
+        <p className="project-summary">{project.summary}</p>
+        {project.visual === 'extensions' && <dl className="extension-stats">{extensionStats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl>}
+        <button className="build-toggle" type="button" aria-expanded={open} aria-controls={panelId} onClick={() => toggle(project.title)}>{open ? 'Less about the build' : 'More about the build'}<span aria-hidden="true">{open ? '−' : '↗'}</span></button>
+        <div className="build-details" id={panelId} hidden={!open}>
+          {'details' in project && <ul className="project-notes">{project.details.map(detail => <li key={detail}>{detail}</li>)}</ul>}
+          <p className="project-tools">{project.meta}</p>
+        </div>
+      </article>;
+    })}</div>
+  </>;
 }
