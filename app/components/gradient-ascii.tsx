@@ -239,24 +239,22 @@ void main() {
   else if (uShape == 2) shape = rise(q, time, order);
   else shape = eclipse(q, time, order);
 
-  // Mirrored edge ribbons open into concentric arcs as the page scrolls.
+  // A continuous contour field; scroll changes its sweep, spacing, and relief.
   if (uScrollMotion) {
     float progress = uScroll;
-    vec2 uv = p / vec2(max(uAspect * 0.5, 0.55), 1.0);
-    uv.y += sin(progress * 3.14159) * 0.18;
-    float x = abs(uv.x);
-    float phase = uv.y * 4.0 + time * 0.18 + progress * 5.0;
-    float outerX = 0.84 + cos(phase) * 0.07;
-    float innerX = 0.65 + cos(phase + 1.3) * 0.06;
-    float ribbonA = exp(-pow((x - outerX) / 0.055, 2.0));
-    float ribbonB = exp(-pow((x - innerX) / 0.045, 2.0));
-    vec2 orbit = uv * vec2(0.85 + progress * 0.16, 1.1);
-    float radius = length(orbit);
-    float arcA = exp(-pow((radius - 0.78) / 0.045, 2.0));
-    float arcB = exp(-pow((radius - 0.98) / 0.035, 2.0));
-    float morph = smoothstep(0.1, 0.95, progress);
-    float quietCenter = smoothstep(0.15, 0.56, x);
-    float intensity = max(mix(ribbonA, arcA, morph), mix(ribbonB, arcB, morph)) * quietCenter;
+    float angle = -0.24 + progress * 0.65;
+    mat2 rotation = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
+    vec2 uv = rotation * p;
+    uv /= 0.95 + progress * 0.35;
+    float phase = time * 0.13 + progress * 4.5;
+    float relief = sin(uv.x * 2.8 + phase) * 0.14
+                 + sin(uv.x * 5.4 - phase * 0.7) * 0.055;
+    float field = uv.y + relief + progress * 0.38;
+    float spacing = 34.0 - progress * 10.0;
+    float contours = pow(0.5 + 0.5 * cos(field * spacing), 5.0);
+    float envelope = exp(-pow((field + 0.13) / 0.48, 4.0));
+    float breathingRoom = mix(0.35, 1.0, smoothstep(0.12, 0.85, length(p * vec2(0.9, 1.5))));
+    float intensity = pow(contours * envelope, 0.55) * breathingRoom;
     shape = vec3(intensity, intensity, 0.0);
     order = 0.0;
   }
