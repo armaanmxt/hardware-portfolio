@@ -18,7 +18,7 @@ The synchronous FIFO is a useful alternate, but overlaps the RTL work above. The
 
 Source: the supplied November 2026 master project bank, public project repositories, and the local systolic-array RTL/model/test files. The bank is a selection aid, not a claim that every project was rerun. This site build does not rerun the engineering projects.
 
-Extension figures use the dashboard totals already reviewed: approximately 6.9K installs, 413K impressions, and 6K listing views across five published products. Detailed reporting notes stay out of the page copy.
+Extension figures use the dashboard totals already reviewed: approximately 8.9K installs, 413K impressions, and 6K listing views across five published products. Detailed reporting notes stay out of the page copy.
 
 ## References
 

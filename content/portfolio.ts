@@ -5,11 +5,11 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/armaan-mathur/',
   resume: '/resume.pdf',
 };
-// Chrome Web Store dashboard, checked Nov 30, 2026. Values are rounded
-// aggregates over the last-five-years view, covering all five publication dates.
+// Install total: 1.95K + 1.83K + 1.67K + 2.09K + 1.31K = ~8.85K.
+// Other dashboard metrics were last checked Nov 30, 2026.
 export const extensionStats = [
   { value: '5', label: 'Published extensions' },
-  { value: '~6.9K', label: 'Installs' },
+  { value: '~8.9K', label: 'Installs' },
   { value: '~413K', label: 'Store impressions' },
   { value: '~6K', label: 'Listing page views' },
 ] as const;
