@@ -41,17 +41,18 @@ footer{border-top:1px solid var(--rule);padding:28px 0 42px;display:flex;align-i
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 
 /* Equal project tiles; details open without resizing the grid. */
+.projects-heading{font-size:13px;font-weight:500;letter-spacing:.2px;color:var(--muted);margin:0 0 18px}
 .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.project-card{height:146px;position:relative;border:1px solid #37313f;border-radius:12px;background:#16141cde;backdrop-filter:blur(8px);transition:border-color .22s,background .22s,transform .22s}
+.project-card{height:116px;position:relative;border:1px solid #37313f;border-radius:12px;background:#16141cde;backdrop-filter:blur(8px);transition:border-color .22s,background .22s,transform .22s}
 .project-card:hover,.project-card:focus-within{border-color:#8d78b5;background:#1b1724eb;transform:translateY(-2px)}
 .project-card h3{font-size:20px;line-height:1.35;letter-spacing:-.45px;font-weight:450;margin:0}
-.project-open{position:absolute;inset:0;display:flex;align-items:flex-start;padding:25px 62px 40px 25px;width:100%;text-align:left;background:none;border:0;border-radius:12px;color:var(--ink);font:inherit;letter-spacing:inherit;cursor:pointer}
+.project-open{position:absolute;inset:0;display:flex;align-items:flex-start;padding:20px 55px 34px 22px;width:100%;text-align:left;background:none;border:0;border-radius:12px;color:var(--ink);font:inherit;letter-spacing:inherit;cursor:pointer}
 .project-open:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.card-arrow{position:absolute;bottom:21px;right:25px;font-size:22px;line-height:1;color:var(--muted);transition:transform .22s,color .22s}
+.card-arrow{position:absolute;bottom:17px;right:22px;font-size:22px;line-height:1;color:var(--muted);transition:transform .22s,color .22s}
 .project-card:hover .card-arrow,.project-card:focus-within .card-arrow{transform:translate(2px,-2px);color:#d6c7ff}
-.card-github{position:absolute;right:23px;top:25px;display:flex;padding:3px;z-index:1;color:var(--muted)}
+.card-github{position:absolute;right:20px;top:20px;display:flex;padding:3px;z-index:1;color:var(--muted)}
 .project-github{width:17px;height:17px}
-.card-status{position:absolute;bottom:22px;left:25px;font:9px var(--mono);color:#ffad86;pointer-events:none}
+.card-status{position:absolute;bottom:18px;left:22px;font:9px var(--mono);color:#ffad86;pointer-events:none}
 .project-dialog{position:fixed;margin:auto;width:min(660px,calc(100vw - 36px));max-height:85dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #494052;border-radius:17px;padding:42px 37px 34px;background:#17151e;color:var(--ink);box-shadow:0 30px 120px #0008}
 .project-dialog::backdrop{background:#09080dd9;backdrop-filter:blur(8px)}
 .dialog-close{position:absolute;top:12px;right:15px;display:grid;place-items:center;width:32px;height:32px;background:transparent;border:0;border-radius:50%;color:var(--muted);font-size:25px;line-height:1;cursor:pointer}
@@ -64,5 +65,5 @@ footer{border-top:1px solid var(--rule);padding:28px 0 42px;display:flex;align-i
 .project-dialog .project-summary{margin:0 0 24px;font-size:15px}
 .project-dialog .extension-stats{padding:22px 0;border-block:1px solid var(--rule);margin:0 0 25px}
 @media(prefers-reduced-motion:no-preference){.project-dialog[open]{animation:arrive .22s both}}
-@media(max-width:600px){.project-grid{grid-template-columns:1fr;gap:12px}.project-card{height:132px}.project-card h3{font-size:20px}.project-dialog{padding:42px 25px 28px;max-height:88dvh}.dialog-title h3{font-size:26px}.project-dialog .extension-stats{grid-template-columns:repeat(2,1fr);gap:22px}}
+@media(max-width:600px){.project-grid{grid-template-columns:1fr;gap:12px}.project-card{height:116px}.project-card h3{font-size:20px}.project-dialog{padding:42px 25px 28px;max-height:88dvh}.dialog-title h3{font-size:26px}.project-dialog .extension-stats{grid-template-columns:repeat(2,1fr);gap:22px}}
 @media(prefers-reduced-motion:reduce){.project-card:hover,.project-card:focus-within{transform:none}}

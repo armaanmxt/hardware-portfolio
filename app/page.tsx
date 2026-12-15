@@ -27,6 +27,7 @@ export default function Home() {
           </article>)}</div>
         </section>
         <section id="projects" className="section work-section" aria-label="Projects">
+          <h2 className="projects-heading">Projects</h2>
           <Projects/>
         </section>
         <footer id="contact"><div><a className="contact-email" href={`mailto:${profile.email}`} target="_blank" rel="noopener noreferrer">{profile.email}</a></div><div className="footer-links"><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a><a href={profile.resume} target="_blank" rel="noopener noreferrer">Resume</a></div></footer>
