@@ -14,7 +14,7 @@ export default function Home() {
             <p className="hero-intro"><strong>Nanotechnology Engineering student</strong><br/>at the <a className="school-link" href="https://uwaterloo.ca/" target="_blank" rel="noopener noreferrer">University of <span>Waterloo <img src="/logos/waterloo.png" alt=""/></span></a>.</p>
             <div className="hero-interests">
               <p>Focused on <strong>digital hardware, computer architecture, and verification.</strong></p>
-              <p>Also exploring <strong>computer vision</strong> and <strong>AI on real hardware.</strong></p>
+              <p>Exploring <strong>FPGA design, ASICs, and AI hardware.</strong></p>
             </div>
             <p className="hero-availability">Looking for <strong>Fall 2027 co-ops.</strong><br/><span>Also open to Summer 2027 opportunities.</span></p>
             <div className="hero-links"><a href={profile.resume} target="_blank" rel="noopener noreferrer">Resume</a><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
