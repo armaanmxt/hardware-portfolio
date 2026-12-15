@@ -1,6 +1,3 @@
-'use client';
-
-import { useState } from 'react';
 import { projects, extensionStats } from '../content/portfolio';
 
 
@@ -9,22 +6,16 @@ function GitHubIcon() {
 }
 
 export function Projects() {
-  const [selected, setSelected] = useState(0);
-  const project = projects[selected];
-  return <div className="project-explorer">
-    <nav className="project-index" aria-label="Choose a project">
-      {projects.map((item,index)=><button type="button" key={item.title} aria-pressed={selected === index} aria-controls="project-spotlight" onClick={()=>setSelected(index)}>{item.title}<span className="selection-mark" aria-hidden="true"/></button>)}
-    </nav>
-    <label className="project-picker">Choose a project<select value={selected} onChange={event=>setSelected(Number(event.target.value))}>{projects.map((item,index)=><option key={item.title} value={index}>{item.title}</option>)}</select></label>
-    <article className={`project-spotlight work-${project.visual}`} id="project-spotlight" key={project.title} aria-live="polite">
-      <div className="spotlight-title"><h3>{project.title}</h3>{project.href && <a className="github-link" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} on GitHub`}><GitHubIcon/></a>}</div>
-      {project.status && <span className="project-status">{project.status}</span>}
-      <p className="spotlight-summary">{project.summary}</p>
-      {project.visual === 'extensions' && <dl className="extension-stats">{extensionStats.map(stat=><div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl>}
-      <details className="spotlight-details"><summary>More about the build <span aria-hidden="true">+</span></summary>
-        {'details' in project && <ul className="project-notes">{project.details.map(detail=><li key={detail}>{detail}</li>)}</ul>}
+  return <div className="project-list">{projects.map(project => <article className="project-row" key={project.title}>
+    <details className="project-disclosure">
+      <summary><h3>{project.title}</h3>{project.status && <span className="project-status">{project.status}</span>}<span className="expand-mark" aria-hidden="true">+</span></summary>
+      <div className="project-body"><p className="project-summary">{project.summary}</p>
+    {project.visual === 'extensions' && <dl className="extension-stats">{extensionStats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl>}
+
+        {'details' in project && <ul className="project-notes">{project.details.map(detail => <li key={detail}>{detail}</li>)}</ul>}
         <p className="project-tools">{project.meta}</p>
-      </details>
-    </article>
-  </div>;
+      </div>
+    </details>
+    {project.href && <a className="github-link" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} on GitHub`}><GitHubIcon/></a>}
+  </article>)}</div>;
 }
