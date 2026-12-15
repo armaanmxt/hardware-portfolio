@@ -11,7 +11,8 @@ Hardware, robotics, and a few things I’ve shipped.
 - Design: `app/prototype.css`
 - ASCII background: `app/components/ascii-backdrop.tsx`
 - Resume: `public/resume.pdf`
-- Link preview: `app/layout.tsx` and `public/social-preview-v1.png`
+- Link preview: `app/layout.tsx` and `public/social-preview-v2.png`
+- Regenerate preview image: `node scripts/generate-social-preview.mjs`
 - Browser icon: `public/favicon.svg`
 
 ```sh
