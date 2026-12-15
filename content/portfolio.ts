@@ -92,6 +92,27 @@ export const projects = [
     ],
   },
   {
+    category: 'Verification & tooling', title: 'Python RTL regression tool', status: '',
+    summary: 'JSON-configured RTL simulations with automated compilation and consolidated pass/fail reports.',
+    meta: 'Python · Icarus Verilog',
+    group: 'Software',
+    visual: 'regression',
+    href: 'https://github.com/armaanmxt/python-rtl-regression-tool',
+  },
+  {
+    category: 'Hardware interfaces', title: 'SPI-controlled PWM peripheral', status: '',
+    summary: 'An SPI Mode 0 peripheral with memory-mapped control of 16 digital outputs and 16 PWM channels.',
+    meta: 'SystemVerilog · cocotb · SPI / PWM',
+    group: 'Hardware',
+    visual: 'spi',
+    href: 'https://github.com/armaanmxt/UW-ASIC',
+    details: [
+      'Designed an SPI Mode 0 interface with 16-bit commands and five control registers.',
+      'Implemented 16 digital outputs, per-channel PWM enables, and 8-bit duty-cycle control.',
+      'Used cocotb tests for register writes, invalid commands, reset, and duty-cycle boundaries.',
+    ],
+  },
+  {
     category: 'Software', title: 'Chrome extensions', status: '',
     group: 'Software',
     summary: 'Five published browser tools built around small, everyday problems: organising files, finding information, and reducing repetitive work.',
@@ -115,19 +136,6 @@ export const projects = [
     ],
   },
   {
-    category: 'Hardware interfaces', title: 'SPI-controlled PWM peripheral', status: '',
-    summary: 'An SPI Mode 0 peripheral with memory-mapped control of 16 digital outputs and 16 PWM channels.',
-    meta: 'SystemVerilog · cocotb · SPI / PWM',
-    group: 'Hardware',
-    visual: 'spi',
-    href: 'https://github.com/armaanmxt/UW-ASIC',
-    details: [
-      'Designed an SPI Mode 0 interface with 16-bit commands and five control registers.',
-      'Implemented 16 digital outputs, per-channel PWM enables, and 8-bit duty-cycle control.',
-      'Used cocotb tests for register writes, invalid commands, reset, and duty-cycle boundaries.',
-    ],
-  },
-  {
     category: 'Robotics', title: 'Vision-guided robotic arm', status: '',
     group: 'Robotics',
     summary: 'A farming-oriented robotic arm prototype connecting object detection, camera calibration, and embedded servo control.',
@@ -139,14 +147,6 @@ export const projects = [
       'Control: serial commands connect Python to an ESP32 driving three MG996R servos for the base, shoulder, and elbow. The current pickup routine uses a predefined motion sequence.',
       'Interface: a React dashboard explores task prioritisation using simulated weather, soil, and plant-health data. The project brings perception, planning, and physical control into one prototype.',
     ],
-  },
-  {
-    category: 'Verification & tooling', title: 'Python RTL regression tool', status: '',
-    summary: 'JSON-configured RTL simulations with automated compilation and consolidated pass/fail reports.',
-    meta: 'Python · Icarus Verilog',
-    group: 'Software',
-    visual: 'regression',
-    href: 'https://github.com/armaanmxt/python-rtl-regression-tool',
   },
   {
     category: 'Modeling', title: 'MEMS actuator modeling', status: '',
