@@ -25,6 +25,7 @@ export interface GradientASCIIProps extends Omit<HTMLAttributes<HTMLDivElement>,
   grain?: number;
   variation?: number;
   mouseInteraction?: boolean;
+  scrollMotion?: boolean;
   scrambleRadius?: number;
   clickEffect?: GradientASCIIClickEffect;
   intro?: boolean;
@@ -52,6 +53,7 @@ type Settings = {
   grain: number;
   variation: number;
   mouseInteraction: boolean;
+  scrollMotion: boolean;
   scrambleRadius: number;
   clickEffect: number;
   intro: boolean;
@@ -111,6 +113,8 @@ precision highp float;
 precision highp int;
 uniform float uAspect;
 uniform float uTime;
+uniform float uScroll;
+uniform bool uScrollMotion;
 uniform int uShape;
 uniform vec3 uRamp[8];
 uniform int uCount;
@@ -235,6 +239,27 @@ void main() {
   else if (uShape == 2) shape = rise(q, time, order);
   else shape = eclipse(q, time, order);
 
+  // Portfolio adaptation: scrolling unfolds ribbons into an offset orbit.
+  if (uScrollMotion) {
+    float progress = uScroll;
+    float angle = -0.28 + progress * 1.15;
+    mat2 rotation = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
+    vec2 uv = rotation * (p / (0.85 + progress * 0.4));
+    uv.x += progress * 0.45;
+    float bend = sin(uv.x * 2.0 + time * 0.2 + progress * 4.0) * 0.19;
+    float ribbonA = exp(-pow((uv.y - bend + 0.15) / 0.075, 2.0));
+    float ribbonB = exp(-pow((uv.y + bend - 0.19) / 0.10, 2.0));
+    vec2 center = vec2(0.45 - progress * 0.8, -0.16);
+    vec2 orbit = (uv - center) * vec2(0.75, 1.0);
+    float radius = length(orbit);
+    float arcA = exp(-pow((radius - 0.36) / 0.055, 2.0));
+    float arcB = exp(-pow((radius - 0.61) / 0.08, 2.0));
+    float morph = smoothstep(0.15, 0.95, progress);
+    shape = vec3(mix(ribbonA, arcA, morph), mix(ribbonB, arcB, morph),
+      smoothstep(-0.6, 0.6, uv.x));
+    order = 0.0;
+  }
+
   float reveal = clamp((uIntro * 1.45 - order) / 0.45, 0.0, 1.0);
   reveal = reveal * reveal * (3.0 - 2.0 * reveal);
 
@@ -259,6 +284,7 @@ void main() {
   vec2 t = clamp(shape.xy * mix(0.7, 1.0, reveal), 0.0, 1.0);
   vec4 mixed = mix(tone(t.x), tone(t.y), shape.z);
   vec3 color = encode(labToRgb(mixed.rgb));
+  if (uScrollMotion) color = mix(color, color.brg, smoothstep(0.1, 1.0, uScroll) * 0.85);
   float alpha = mixed.a * reveal;
   float dither = (hash12(gl_FragCoord.xy + uFrame * 13.7) - 0.5) / 255.0;
   outColor = clamp(vec4(color * alpha + dither, alpha + dither), 0.0, 1.0);
@@ -508,6 +534,7 @@ const GradientASCII = ({
   grain = 0.08,
   variation = 0,
   mouseInteraction = true,
+  scrollMotion = false,
   scrambleRadius = 0.1,
   clickEffect = 'wave',
   intro = true,
@@ -540,6 +567,7 @@ const GradientASCII = ({
     grain: clamp(grain, 0, 0.4),
     variation: Math.max(0, variation),
     mouseInteraction,
+    scrollMotion,
     scrambleRadius: clamp(scrambleRadius, 0.02, 0.4),
     clickEffect: CLICK_EFFECTS[clickEffect] ?? 1,
     intro,
@@ -609,6 +637,7 @@ const GradientASCII = ({
     let atlasKey = '';
     let paletteKey = '';
     let time = 0;
+    let sceneScroll = 0;
     let glyphTime = 0;
     let introClock = settingsRef.current.intro && !reduce ? 0 : 1;
     let frameSeed = 0;
@@ -706,6 +735,8 @@ const GradientASCII = ({
       const fu = field.uniforms;
       gl.uniform1f(fu.uAspect, aspect);
       gl.uniform1f(fu.uTime, time);
+      gl.uniform1f(fu.uScroll, sceneScroll);
+      gl.uniform1i(fu.uScrollMotion, s.scrollMotion ? 1 : 0);
       gl.uniform1i(fu.uShape, s.shape);
       gl.uniform3fv(fu.uRamp, ramp);
       gl.uniform1i(fu.uCount, s.colors.length);
@@ -827,6 +858,9 @@ const GradientASCII = ({
       const s = settingsRef.current;
       const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 1 / 60;
       last = now;
+      const scrollRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const targetScroll = s.scrollMotion && !reduce ? clamp(window.scrollY / scrollRange, 0, 1) : 0;
+      sceneScroll += (targetScroll - sceneScroll) * (1 - Math.exp(-dt * 9));
       if (!reduce) {
         time += dt * s.speed * 0.5;
         glyphTime += dt * Math.max(s.speed, 0.15);

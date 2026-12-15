@@ -7,17 +7,18 @@ const GradientASCII = dynamic(() => import('./gradient-ascii'), { ssr: false });
 export function AsciiBackdrop() {
   return <div className="ascii-backdrop" aria-hidden="true">
     <GradientASCII
-      colors={['#23154b', '#735dff', '#ff7c52', '#ffc1a0']}
-      shape="pinch"
-      characters=" .:-=+*"
-      cellSize={12}
-      density={0.7}
+      colors={['#1b123c', '#7654ff', '#ee83b8', '#ffd1a2']}
+      shape="rise"
+      scrollMotion
+      characters=" .:01"
+      cellSize={14}
+      density={0.6}
       glyphOpacity={0.9}
-      gradientOpacity={0.2}
-      glow={0.2}
+      gradientOpacity={0.08}
+      glow={0.06}
       speed={0.35}
       flow={0.3}
-      flicker={0.04}
+      flicker={0}
       grain={0}
       softness={0.65}
       mouseInteraction
