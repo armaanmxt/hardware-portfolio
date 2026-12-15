@@ -10,11 +10,12 @@ export function Projects() {
     <details className="project-disclosure">
       <summary><h3>{project.title}</h3>{project.status && <span className="project-status">{project.status}</span>}<span className="expand-mark" aria-hidden="true">+</span></summary>
       <div className="project-body"><p className="project-summary">{project.summary}</p>
+    {project.visual === 'extensions' && <dl className="extension-stats">{extensionStats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl>}
+
         {'details' in project && <ul className="project-notes">{project.details.map(detail => <li key={detail}>{detail}</li>)}</ul>}
         <p className="project-tools">{project.meta}</p>
       </div>
     </details>
     {project.href && <a className="github-link" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} on GitHub`}><GitHubIcon/></a>}
-    {project.visual === 'extensions' && <dl className="extension-stats">{extensionStats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl>}
   </article>)}</div>;
 }
