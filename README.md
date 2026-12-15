@@ -31,6 +31,7 @@ The approved portfolio lives on `main` and publishes to Vercel.
 | Original live design | `portfolio-before-refresh-2026-11-30` |
 | First gallery draft | `portfolio-refresh-draft-v1` |
 | Live design | `main` |
+| Equal project grid draft | `prototype/project-grid` |
 | Before the redesigns | `portfolio-before-redesign-2026-12-15` |
 | Typography draft | `prototype/after-hours` |
 | Approved ASCII design | `main` |
