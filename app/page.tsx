@@ -5,10 +5,10 @@ import { AsciiBackdrop } from './components/ascii-backdrop';
 export default function Home() {
   return <>
     <a className="skip" href="#about">Skip to content</a>
+    <AsciiBackdrop/>
     <div className="site-wrap">
       <main>
         <section id="about" className="hero">
-          <AsciiBackdrop/>
           <div className="hero-copy">
             <h1>Armaan Mathur<span>.</span></h1>
             <p className="hero-intro">I’m a Nanotechnology Engineering student at the <a className="school-link" href="https://uwaterloo.ca/" target="_blank" rel="noopener noreferrer">University of <span>Waterloo <img src="/logos/waterloo.png" alt=""/></span></a>.</p>
