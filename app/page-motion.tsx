@@ -21,8 +21,6 @@ export function PageMotion() {
         pointerFrame = requestAnimationFrame(() => {
           root.style.setProperty('--pointer-x', `${event.clientX}px`);
           root.style.setProperty('--pointer-y', `${event.clientY}px`);
-          root.style.setProperty('--chip-rx', `${(event.clientY / innerHeight - .5) * -7}deg`);
-          root.style.setProperty('--chip-ry', `${(event.clientX / innerWidth - .5) * 9}deg`);
         });
       };
       const onScroll = () => {
@@ -30,13 +28,7 @@ export function PageMotion() {
         scrollFrame = requestAnimationFrame(() => {
           const distance = root.scrollHeight - innerHeight;
           const progress = distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0;
-          const spread = Math.sin(progress * Math.PI);
           root.style.setProperty('--reading-progress', String(progress));
-          root.style.setProperty('--assembly-spread', `${spread * 100}px`);
-          root.style.setProperty('--assembly-rz', `${-28 + progress * 170}deg`);
-          root.style.setProperty('--assembly-rx', `${58 - Math.sin(progress * Math.PI * 2) * 20}deg`);
-          root.style.setProperty('--assembly-scale', String(1 - spread * .12));
-          root.style.setProperty('--stage-detail', String(.85 - spread * .5));
         });
       };
       const observer = new IntersectionObserver(entries => entries.forEach(entry => {

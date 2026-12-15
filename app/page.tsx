@@ -1,7 +1,6 @@
 import { profile, experience } from '../content/portfolio';
 import { Projects } from './projects';
 import { PageMotion } from './page-motion';
-import { SignalStudy } from './signal-study';
 
 export default function Home() {
   return <>
@@ -17,7 +16,6 @@ export default function Home() {
             <p className="hero-availability">Looking for <strong>Fall 2027 co-ops</strong>, and open to Summer 2027 opportunities.</p>
             <div className="hero-links"><a href={profile.resume} target="_blank" rel="noopener noreferrer">Resume</a><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
           </div>
-          <SignalStudy/>
         </section>
 
         <section id="experience" className="section experience-section">
