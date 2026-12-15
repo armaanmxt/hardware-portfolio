@@ -239,24 +239,25 @@ void main() {
   else if (uShape == 2) shape = rise(q, time, order);
   else shape = eclipse(q, time, order);
 
-  // Portfolio adaptation: scrolling unfolds ribbons into an offset orbit.
+  // Mirrored edge ribbons open into concentric arcs as the page scrolls.
   if (uScrollMotion) {
     float progress = uScroll;
-    float angle = -0.28 + progress * 1.15;
-    mat2 rotation = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
-    vec2 uv = rotation * (p / (0.85 + progress * 0.4));
-    uv.x += progress * 0.45;
-    float bend = sin(uv.x * 2.0 + time * 0.2 + progress * 4.0) * 0.19;
-    float ribbonA = exp(-pow((uv.y - bend + 0.15) / 0.075, 2.0));
-    float ribbonB = exp(-pow((uv.y + bend - 0.19) / 0.10, 2.0));
-    vec2 center = vec2(0.45 - progress * 0.8, -0.16);
-    vec2 orbit = (uv - center) * vec2(0.75, 1.0);
+    vec2 uv = p / vec2(max(uAspect * 0.5, 0.55), 1.0);
+    uv.y += sin(progress * 3.14159) * 0.18;
+    float x = abs(uv.x);
+    float phase = uv.y * 4.0 + time * 0.18 + progress * 5.0;
+    float outerX = 0.84 + cos(phase) * 0.07;
+    float innerX = 0.65 + cos(phase + 1.3) * 0.06;
+    float ribbonA = exp(-pow((x - outerX) / 0.055, 2.0));
+    float ribbonB = exp(-pow((x - innerX) / 0.045, 2.0));
+    vec2 orbit = uv * vec2(0.85 + progress * 0.16, 1.1);
     float radius = length(orbit);
-    float arcA = exp(-pow((radius - 0.36) / 0.055, 2.0));
-    float arcB = exp(-pow((radius - 0.61) / 0.08, 2.0));
-    float morph = smoothstep(0.15, 0.95, progress);
-    shape = vec3(mix(ribbonA, arcA, morph), mix(ribbonB, arcB, morph),
-      smoothstep(-0.6, 0.6, uv.x));
+    float arcA = exp(-pow((radius - 0.78) / 0.045, 2.0));
+    float arcB = exp(-pow((radius - 0.98) / 0.035, 2.0));
+    float morph = smoothstep(0.1, 0.95, progress);
+    float quietCenter = smoothstep(0.15, 0.56, x);
+    float intensity = max(mix(ribbonA, arcA, morph), mix(ribbonB, arcB, morph)) * quietCenter;
+    shape = vec3(intensity, intensity, 0.0);
     order = 0.0;
   }
 
@@ -446,7 +447,10 @@ const link = (gl: WebGL2RenderingContext, fragmentSource: string): Program | nul
 };
 
 const resolve = (gl: WebGL2RenderingContext, item: Program) => {
-  if (!gl.getProgramParameter(item.program, gl.LINK_STATUS)) return false;
+  if (!gl.getProgramParameter(item.program, gl.LINK_STATUS)) {
+    console.warn('ASCII background shader:', gl.getProgramInfoLog(item.program));
+    return false;
+  }
   const count = gl.getProgramParameter(item.program, gl.ACTIVE_UNIFORMS);
   for (let i = 0; i < count; i++) {
     const info = gl.getActiveUniform(item.program, i);

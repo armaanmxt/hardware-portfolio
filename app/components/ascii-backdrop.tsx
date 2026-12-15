@@ -11,11 +11,11 @@ export function AsciiBackdrop() {
       shape="rise"
       scrollMotion
       characters=" .:01"
-      cellSize={14}
-      density={0.6}
+      cellSize={12}
+      density={0.65}
       glyphOpacity={0.9}
-      gradientOpacity={0.08}
-      glow={0.06}
+      gradientOpacity={0.06}
+      glow={0.03}
       speed={0.35}
       flow={0.3}
       flicker={0}
