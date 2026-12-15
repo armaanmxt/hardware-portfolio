@@ -239,22 +239,23 @@ void main() {
   else if (uShape == 2) shape = rise(q, time, order);
   else shape = eclipse(q, time, order);
 
-  // A continuous contour field; scroll changes its sweep, spacing, and relief.
+  // A broad, folded aurora: scroll steers the fold, depth, and camera angle.
   if (uScrollMotion) {
     float progress = uScroll;
-    float angle = -0.24 + progress * 0.65;
+    float angle = -0.38 + progress * 1.05;
     mat2 rotation = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
-    vec2 uv = rotation * p;
-    uv /= 0.95 + progress * 0.35;
-    float phase = time * 0.13 + progress * 4.5;
-    float relief = sin(uv.x * 2.8 + phase) * 0.14
-                 + sin(uv.x * 5.4 - phase * 0.7) * 0.055;
-    float field = uv.y + relief + progress * 0.38;
-    float spacing = 34.0 - progress * 10.0;
-    float contours = pow(0.5 + 0.5 * cos(field * spacing), 5.0);
-    float envelope = exp(-pow((field + 0.13) / 0.48, 4.0));
-    float breathingRoom = mix(0.35, 1.0, smoothstep(0.12, 0.85, length(p * vec2(0.9, 1.5))));
-    float intensity = pow(contours * envelope, 0.55) * breathingRoom;
+    vec2 uv = rotation * p / (0.9 + progress * 0.25);
+    float phase = time * 0.2 + progress * 3.8;
+    float drift = sin(uv.x * 1.7 + phase) * 0.24;
+    float fold = sin(uv.x * 3.0 - phase * 0.6) * 0.09;
+    float width = 0.11 + 0.07 * (0.5 + 0.5 * cos(uv.x * 2.4 + phase));
+    float front = exp(-pow((uv.y - drift - fold) / width, 2.0));
+    float back = exp(-pow((uv.y + drift + 0.2) / (width * 1.5), 2.0));
+    float texture = 0.82 + noise(uv * 3.0 + vec2(phase * 0.16, 0.0)) * 0.18;
+    float intensity = max(front, back * 0.78) * texture;
+    // Lower the field behind the reading column without cutting it out.
+    float clarity = mix(0.68, 1.0, smoothstep(0.0, 0.85, abs(p.x)));
+    intensity = pow(intensity, 0.7) * clarity;
     shape = vec3(intensity, intensity, 0.0);
     order = 0.0;
   }
@@ -283,7 +284,6 @@ void main() {
   vec2 t = clamp(shape.xy * mix(0.7, 1.0, reveal), 0.0, 1.0);
   vec4 mixed = mix(tone(t.x), tone(t.y), shape.z);
   vec3 color = encode(labToRgb(mixed.rgb));
-  if (uScrollMotion) color = mix(color, color.brg, smoothstep(0.1, 1.0, uScroll) * 0.85);
   float alpha = mixed.a * reveal;
   float dither = (hash12(gl_FragCoord.xy + uFrame * 13.7) - 0.5) / 255.0;
   outColor = clamp(vec4(color * alpha + dither, alpha + dither), 0.0, 1.0);
